@@ -9,6 +9,17 @@
 
 ---
 
+# v2026.11.0.20
+
+1. ✅ Publication par Trusted Publishing (OIDC), plus aucun PAT : [publier.yml](.github/workflows/publier.yml) recopié de Kablix (étiquette `v<version>`, environnement `marketplace`, garde-fous étiquette = version et tête du CHANGELOG datée, `npm test`, Marketplace puis Open VSX avec `--skip-duplicate`).
+2. ✅ [publier.mjs](scripts/publier.mjs) recopié de Kablix (`OPTIONS_PAQUET = []`) : ne publie plus, vérifie puis pose et envoie l'étiquette ; `--dry-run` construit le `.vsix`.
+3. ✅ `@vscode/vsce` `4.1.1` et `ovsx` `1.3.0` en devDependencies exactes (la 4.0.0 de vsce échoue en OIDC).
+4. ✅ [CLAUDE.md](CLAUDE.md) créé : section « Publication — Trusted Publishing, AUCUN PAT ». `.vscodeignore` : `.github/**` et `CLAUDE.md` exclus du `.vsix`.
+5. ⏳ Frank : enregistrer la politique Trusted Publishing sur la Marketplace (éditeur electropol-fr) et sur open-vsx.org — dépôt `FrankSAURET/colored-theme`, flux `publier.yml`, environnement `marketplace`.
+6. ✅ `buildNumber` `2026.11.0.20`.
+
+---
+
 # v2026.11.0.19
 
 1. ✅ Cause de l'icône invisible du moniteur série (Arduino Light) : bouton coché + survolé = icône `button.foreground` `#f7f9f9` sur `button.secondaryHoverBackground`. Aucun thème ne définissait cette clé ; défaut VS Code `lighten(list.hoverBackground, 0.2)` = `#ffffff` → 1,06:1. Correction : boutons secondaires dérivés des boutons principaux (même teinte, saturation × 0,4), puis contraste ajusté. Arduino Light : survol `#1c4143`, 10,53:1.

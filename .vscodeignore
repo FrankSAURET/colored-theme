@@ -6,3 +6,5 @@ tests/**
 scripts/**
 A Examiner/**
 Archives/**
+.github/**
+CLAUDE.md
