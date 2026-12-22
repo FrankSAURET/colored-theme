@@ -18,7 +18,16 @@ import { creerResolveur, evaluerTheme, versHsl, depuisHsl, versHex, luminance } 
 
 const MARGE_MIN = 0.03, MARGE_MAX = 0.05;
 // Surfaces de base : jamais modifiées (tout le thème repose dessus).
-const INTOUCHABLES = new Set(['editor.background', 'sideBar.background', 'panel.background', 'terminal.background']);
+// Exception : un terminal coloré (fond distinct de l'éditeur et du panneau) n'est pas une surface
+// de base, il se corrige comme une barre (sinon texte blanc sur bleu moyen, sans issue).
+const INTOUCHABLES_BASE = ['editor.background', 'sideBar.background', 'panel.background', 'terminal.background'];
+let INTOUCHABLES = new Set(INTOUCHABLES_BASE);
+function calculerIntouchables(res0) {
+	const hex = k => { const c = res0.obtenir(k); return c ? versHex(c) : null; };
+	const t = hex('terminal.background');
+	const libre = t && t !== hex('editor.background') && t !== hex('panel.background');
+	INTOUCHABLES = new Set(INTOUCHABLES_BASE.filter(k => !(libre && k === 'terminal.background')));
+}
 const PRIORITE = { texte: 0, icone: 0, secondaire: 1, bordure: 2 };
 // Écart maximal d'un fond par rapport à sa valeur d'origine (luminosité HSL, opacité en hausse).
 const ECART_FOND_L = 0.3, ECART_FOND_L_LARGE = 0.55, ECART_FOND_A = 0.35;
@@ -125,6 +134,7 @@ export function corrigerTheme(theme, gelees = new Set()) {
 	const res0 = creerResolveur(theme);
 	teintes = new Map();
 	planchers = new Map();
+	calculerIntouchables(res0);
 
 	// 1. Boutons secondaires : même teinte que les boutons principaux, saturation réduite.
 	if (!theme.colors['button.secondaryHoverBackground'] && !gelees.has('button.secondaryHoverBackground')) {

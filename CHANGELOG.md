@@ -1,14 +1,14 @@
 # Change Log
 
-## 2026.12.0 (prochaine publication)
+## 2026.12.0 (22 décembre 2026)
 
 ### Nouveauté
-- Trois nouveaux thèmes clairs, créés avec le générateur : « Colored Theme (Lime) », « Colored Theme (Blue) » et « Colored Theme (Tangerine) ».
-- Générateur de thème, sur GitHub (hors extension) : une page à télécharger et ouvrir dans le navigateur, sans connexion. On choisit la couleur de la barre de titre et le fond des textes (blanc par défaut) ; un thème complet est proposé, clair ou sombre selon le fond, avec un nom qui évoque sa couleur et les mêmes règles de contraste que l'extension. Les couleurs des textes du thème le plus proche sont gardées, ou recalculées sur demande. Toutes les couleurs restent modifiables (interface, syntaxe, coloration sémantique), avec aperçu d'une fenêtre VS Code et contrastes recalculés en direct. Export en `.json` ou en lignes à coller dans `settings.json`. Lien dans le README.
+- Six nouveaux thèmes clairs, créés avec le générateur : « Colored Theme (Lime) », « Colored Theme (Blue) », « Colored Theme (Tangerine) », « Colored Theme (Mint) », « Colored Theme (Orchid) » et « Colored Theme (Sky) ».
+- Générateur de thème, sur GitHub (hors extension) : une page à télécharger et ouvrir dans le navigateur, sans connexion. On choisit la couleur de la barre de titre et le fond des textes (blanc par défaut) ; un thème complet est proposé, clair ou sombre selon le fond, avec un nom qui évoque sa couleur et les mêmes règles de contraste que l'extension. Les couleurs des textes du thème le plus proche sont gardées, ou recalculées sur demande. Toutes les couleurs restent modifiables (interface, syntaxe, coloration sémantique), avec aperçu d'une fenêtre VS Code et contrastes recalculés en direct. Export en `.json` ou en lignes à coller dans `settings.json`. Un terminal coloré (fond distinct de l'éditeur) est lui aussi ajusté pour rester lisible. Lien dans le README.
 - Boutons secondaires (moniteur série, notifications, boîtes de dialogue) aux couleurs de chaque thème : même teinte que les boutons principaux, en plus sobre.
 
 ### Modification
-- Contrastes revus sur les 16 thèmes : textes et icônes entre 7:1 et 12:1 sur leur fond (lisibles sans être agressifs), textes secondaires au moins 4,5:1, bordures au moins 3:1. Seule la luminosité change : chaque thème garde ses teintes.
+- Contrastes revus sur tous les thèmes : textes et icônes entre 7:1 et 12:1 sur leur fond (lisibles sans être agressifs), textes secondaires au moins 4,5:1, bordures au moins 3:1. Seule la luminosité change : chaque thème garde ses teintes.
 - Textes principaux trop durs (blanc pur sur noir, noir sur blanc) légèrement adoucis.
 
 ### Correction

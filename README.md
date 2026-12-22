@@ -4,6 +4,14 @@ Begin with a fork from ([huacat.office-theme](https://github.com/huacat1017/huac
 
 The Ice theme is based on "Noctis Hibernus" from [Noctis](https://github.com/liviuschera/noctis) by Liviu Schera (MIT License, Copyright (c) 2018 Liviu Schera).
 
+## Themes
+
+Light themes: China blue, Red, Brown Auburn, Yellow, Green malachite, Purple Amethyst, Brown Cognac, Green Peacock, Amber, Fushia, Pink, Ice, Lime, Blue, Tangerine, Mint, Orchid, Sky and Arduino light.
+
+Dark themes: Black and Arduino dark.
+
+Lime, Blue, Tangerine, Mint, Orchid and Sky were made with the theme generator (see [Make your own theme](#make-your-own-theme)).
+
 ## Screenshots
 
 ### Blue Theme

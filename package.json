@@ -5,8 +5,8 @@
     "icon": "logo.png",
     "publisher": "electropol-fr",
     "private": true,
-    "version": "2026.11.0",
-    "buildNumber": "2026.11.0.22",
+    "version": "2026.12.0",
+    "buildNumber": "2026.12.0.23",
     "main": "./dist/extension.js",
     "activationEvents": [
         "onStartupFinished"
@@ -117,6 +117,16 @@
                 "label": "Colored Theme (Mint)",
                 "uiTheme": "vs",
                 "path": "./themes/Colorful/mint-color-theme.json"
+            },
+            {
+                "label": "Colored Theme (Orchid)",
+                "uiTheme": "vs",
+                "path": "./themes/Colorful/orchid-color-theme.json"
+            },
+            {
+                "label": "Colored Theme (Sky)",
+                "uiTheme": "vs",
+                "path": "./themes/Colorful/sky-color-theme.json"
             },
             {
                 "label": "Arduino dark",

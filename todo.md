@@ -1,13 +1,24 @@
 # À faire
 
-1. ✅ Publier `2026.11.0` (publiée le 14/11/2026).
+1. ✅ Publier `2026.12.0` (22/12/2026).
 2. ⬜ Vérifier à l'écran les 15 thèmes sous modernUI (coque, poignée, onglets), surtout Quietlight, Black et Arduino.
 3. ⬜ Vérifier à l'écran les contrastes corrigés (v2026.11.0.19) : survols et surlignages (voir la liste dans la section v2026.11.0.19).
-4. ⏳ README : pas de capture des thèmes Ice et Pink (section à ajouter avec une image).
+4. ⏳ README : pas de capture des thèmes Ice, Pink, Lime, Blue, Tangerine, Mint, Orchid et Sky (cités dans la section « Themes », sans image).
 5. ✅ Fushia : `"name": "auburn-color-theme"` → `"fushia-color-theme"` (v2026.11.0.21).
 6. ⏳ Contrastes non couverts par le contrôle : couleurs ANSI du terminal, `tokenColors` / `semanticTokenColors` de l'éditeur.
 7. ⬜ Essayer le générateur : `npm run generer` (bouton « Ajouter au dépôt ») et la page autonome [generateur-theme.html](generateur/generateur-theme.html) ouverte depuis le disque (copie pour settings.json, téléchargement).
 8. ⏳ Générateur : page en français seulement ; traduction anglaise avant publication si voulue.
+
+---
+
+# v2026.12.0.23
+
+1. ✅ Thèmes Mint, Orchid, Sky (générateur, Frank) contrôlés et enregistrés. Mint : entrée de `package.json` partie dans v2026.11.0.22 sans son fichier, rattrapé ici.
+2. ✅ Orchid : bouton principal rose vif à texte noir mais boutons secondaires sombres à texte blanc (repris d'Amethyst) → icône du bouton coché survolé à 2,97:1. Boutons secondaires passés en clair, même teinte, saturation × 0,4 : fond `#d091c2` (8,51:1), survol `#ca84bb` (7,53:1), texte `#000000`.
+3. ✅ Sky : `terminal.background` `#0059e0` → `#004ec5` (texte blanc 5,99 → 7,25:1).
+4. ✅ README : section « Themes » (liste des thèmes clairs et sombres, ceux faits au générateur).
+5. ✅ Générateur, test Lavender (modèle Sky) en échec : texte blanc sur terminal bleu, fond du terminal intouchable. `correction-noyau.mjs` : `terminal.background` n'est intouchable que s'il vaut le fond de l'éditeur ou du panneau ; un terminal coloré se corrige comme une barre.
+6. ✅ Préparation de la publication : version `2026.12.0`, CHANGELOG daté du 22 décembre 2026, `buildNumber` `2026.12.0.23`.
 
 ---
 
