@@ -81,7 +81,7 @@ self.onmessage = e => {
 		occupe(true, 'Génération en cours…');
 		try {
 			const g = await moteur({ op: 'generer', options: { couleur, fond, garderTextes: $('garder').checked, modele: $('modele').value || undefined, pris: PRIS } });
-			etat.g = g; etat.json = g.json; etat.modifiees = new Set();
+			etat.g = g; etat.json = g.json; etat.modifiees = new Set(); etat.ajoute = null;
 			$('nom').value = g.identite.nom;
 			$('famille').value = g.famille;
 			$('journal').textContent = g.journal.join('\n');
@@ -98,6 +98,7 @@ self.onmessage = e => {
 		for (const id of ['generer', 'corriger', 'depot']) $(id).disabled = oui;
 		$('etatGen').classList.toggle('attente', oui);
 		if (oui) $('etatGen').textContent = texte;
+		else if (etat.json) majIdentite();	// bouton du dépôt : suit la collision de nom
 	}
 
 	// --- Identité, famille --------------------------------------------------------------------
@@ -107,8 +108,11 @@ self.onmessage = e => {
 		const id = identiteCourante(), fam = $('famille').value;
 		etat.json.name = id.name;
 		const collision = FICHIERS_PRIS.has(id.fichier.toLowerCase()) || LABELS_PRIS.has(id.label.toLowerCase());
+		// Thème que cette page vient d'ajouter : pas une collision, un succès.
+		const ajoute = collision && etat.ajoute === `${fam}/${id.fichier}`;
 		$('identite').innerHTML = `Libellé : <b>${echapper(id.label)}</b><br>Fichier : themes/${fam}/${echapper(id.fichier)}`
-			+ (collision ? '<br><span style="color:#b3261e">Ce nom existe déjà dans l\'extension : en choisir un autre.</span>' : '');
+			+ (ajoute ? '<br><span style="color:#12703d">Ajouté au dépôt.</span>'
+				: collision ? '<br><span style="color:#b3261e">Ce nom existe déjà dans l\'extension : en choisir un autre.</span>' : '');
 		$('depot').disabled = collision;
 	}
 	$('nom').addEventListener('input', majIdentite);
@@ -175,7 +179,7 @@ self.onmessage = e => {
 				const rep = await fetch('/api/ajouter', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ famille: $('famille').value, fichier: id.fichier, label: id.label, contenu: texteTheme() }) });
 				const r = await rep.json();
 				$('etatEnr').textContent = r.message;
-				if (r.ok) { FICHIERS_PRIS.add(id.fichier.toLowerCase()); LABELS_PRIS.add(id.label.toLowerCase()); majIdentite(); }
+				if (r.ok) { etat.ajoute = `${$('famille').value}/${id.fichier}`; PRIS.push(id.nom, id.fichier.replace(/-color-theme\.json$/, '')); FICHIERS_PRIS.add(id.fichier.toLowerCase()); LABELS_PRIS.add(id.label.toLowerCase()); majIdentite(); }
 			} catch (err) { $('etatEnr').textContent = 'Échec : ' + err.message; }
 		});
 	}

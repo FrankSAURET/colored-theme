@@ -3,6 +3,7 @@
 ## 2026.12.0 (prochaine publication)
 
 ### Nouveauté
+- Trois nouveaux thèmes clairs, créés avec le générateur : « Colored Theme (Lime) », « Colored Theme (Blue) » et « Colored Theme (Tangerine) ».
 - Générateur de thème, sur GitHub (hors extension) : une page à télécharger et ouvrir dans le navigateur, sans connexion. On choisit la couleur de la barre de titre et le fond des textes (blanc par défaut) ; un thème complet est proposé, clair ou sombre selon le fond, avec un nom qui évoque sa couleur et les mêmes règles de contraste que l'extension. Les couleurs des textes du thème le plus proche sont gardées, ou recalculées sur demande. Toutes les couleurs restent modifiables (interface, syntaxe, coloration sémantique), avec aperçu d'une fenêtre VS Code et contrastes recalculés en direct. Export en `.json` ou en lignes à coller dans `settings.json`. Lien dans le README.
 - Boutons secondaires (moniteur série, notifications, boîtes de dialogue) aux couleurs de chaque thème : même teinte que les boutons principaux, en plus sobre.
 

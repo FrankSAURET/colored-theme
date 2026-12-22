@@ -11,6 +11,15 @@
 
 ---
 
+# v2026.11.0.22
+
+1. ✅ Générateur, « Ajouter au dépôt » : après un ajout réussi, la page affichait « Ce nom existe déjà » (le nom venait d'entrer dans la liste des noms pris). Elle affiche maintenant « Ajouté au dépôt ».
+2. ✅ Générateur : le bouton du dépôt n'est plus réactivé en fin de génération ou de correction quand le nom est pris ; une nouvelle génération ne repropose plus un nom qu'on vient d'ajouter.
+3. ✅ Thèmes Lime, Blue et Tangerine (Colorful) ajoutés par Frank avec le générateur : 0 paire sous le minimum. Page du générateur reconstruite (ils servent de modèles).
+4. ✅ `buildNumber` `2026.11.0.22`.
+
+---
+
 # v2026.11.0.21
 
 1. ✅ Générateur de thème. Page autonome [generateur/generateur-theme.html](generateur/generateur-theme.html) (versionnée, exclue du `.vsix`), assemblée par [construire-generateur.mjs](scripts/construire-generateur.mjs) (`npm run construire-generateur`) depuis [scripts/generateur/](scripts/generateur/) (page.html, page.css, page.js) : noyaux recopiés, défauts VS Code et thèmes du dépôt embarqués. Même page servie par [generer-theme.mjs](scripts/generer-theme.mjs) (`npm run generer`, 127.0.0.1:5177) avec le bouton « Ajouter au dépôt » : écrit `themes/<famille>/<fichier>` et insère l'entrée dans `package.json` après la dernière de la famille ; refus si fichier ou libellé déjà pris.

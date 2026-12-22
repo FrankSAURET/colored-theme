@@ -6,7 +6,7 @@
     "publisher": "electropol-fr",
     "private": true,
     "version": "2026.11.0",
-    "buildNumber": "2026.11.0.21",
+    "buildNumber": "2026.11.0.22",
     "main": "./dist/extension.js",
     "activationEvents": [
         "onStartupFinished"
@@ -97,6 +97,26 @@
                 "label": "Arduino light",
                 "uiTheme": "vs",
                 "path": "./themes/Colorful/Arduino-light-color-theme.json"
+            },
+            {
+                "label": "Colored Theme (Lime)",
+                "uiTheme": "vs",
+                "path": "./themes/Colorful/lime-color-theme.json"
+            },
+            {
+                "label": "Colored Theme (Blue)",
+                "uiTheme": "vs",
+                "path": "./themes/Colorful/blue-color-theme.json"
+            },
+            {
+                "label": "Colored Theme (Tangerine)",
+                "uiTheme": "vs",
+                "path": "./themes/Colorful/tangerine-color-theme.json"
+            },
+            {
+                "label": "Colored Theme (Mint)",
+                "uiTheme": "vs",
+                "path": "./themes/Colorful/mint-color-theme.json"
             },
             {
                 "label": "Arduino dark",
