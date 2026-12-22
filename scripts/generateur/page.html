@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colored Theme — générateur de thème</title>
+<style>/*@CSS@*/</style>
+</head>
+<body>
+<header class="entete">
+	<h1>Générateur de thème <span class="version">Colored Theme @VERSION@</span></h1>
+	<p>Choisissez la couleur de la barre de menu et le fond des textes : un thème complet est proposé, contrastes contrôlés (textes et icônes ≥ 7:1, secondaires ≥ 4,5:1, bordures ≥ 3:1). Tout reste modifiable ensuite.</p>
+</header>
+
+<main class="grille">
+	<section class="reglages carte">
+		<h2>Départ</h2>
+		<label class="champ">Couleur de la barre de menu
+			<span class="paire-couleur"><input type="color" id="couleur" value="#2a5293"><input id="couleurHex" value="#2a5293" spellcheck="false"></span>
+		</label>
+		<label class="champ">Fond des textes
+			<span class="paire-couleur"><input type="color" id="fond" value="#ffffff"><input id="fondHex" value="#ffffff" spellcheck="false"></span>
+		</label>
+		<label class="case"><input type="checkbox" id="garder" checked> Garder les couleurs des textes</label>
+		<label class="champ">Modèle
+			<select id="modele"><option value="">Automatique (le plus proche)</option></select>
+		</label>
+		<button id="generer" class="principal">Générer</button>
+		<p id="etatGen" class="note"></p>
+
+		<div id="resultat" hidden>
+			<h2>Thème</h2>
+			<label class="champ">Nom <input id="nom" spellcheck="false"></label>
+			<p class="note" id="identite"></p>
+			<label class="champ">Famille
+				<select id="famille"><option value="Colorful">Colorful (clair)</option><option value="Black">Black (sombre)</option></select>
+			</label>
+			<div id="bilan" class="bilan"></div>
+			<button id="corriger">Corriger les contrastes</button>
+			<p class="note">Les couleurs retouchées à la main ne bougent pas pendant la correction.</p>
+
+			<h2>Enregistrer</h2>
+			<div class="boutons">
+				<button id="depot" class="principal" hidden>Ajouter au dépôt</button>
+				<button id="telecharger">Télécharger le .json</button>
+				<button id="settings">Copier pour settings.json</button>
+			</div>
+			<p class="note" id="etatEnr"></p>
+			<details><summary>Journal de génération</summary><pre id="journal"></pre></details>
+		</div>
+	</section>
+
+	<section class="apercu carte">
+		<h2>Aperçu <span class="note">— cliquer sur une zone pour modifier ses couleurs</span></h2>
+		<div class="vsc" id="vsc">
+			<div class="v-titre" data-bg="titleBar.activeBackground" data-fg="titleBar.activeForeground">
+				<span class="v-menus"><span>Fichier</span><span>Édition</span><span>Sélection</span><span>Affichage</span><span>Exécuter</span></span>
+				<span class="v-centre" data-bg="commandCenter.background" data-fg="commandCenter.foreground" data-bd="commandCenter.border">⌕ colored-theme</span>
+				<span class="v-fenetre">— ▢ ✕</span>
+			</div>
+			<div class="v-corps">
+				<div class="v-activite" data-bg="activityBar.background">
+					<span class="v-icone v-actif" data-bg="activityBar.activeBackground" data-fg="activityBar.foreground" data-bd="activityBar.activeBorder">❐</span>
+					<span class="v-icone" data-fg="activityBar.inactiveForeground">⌕</span>
+					<span class="v-icone" data-fg="activityBar.inactiveForeground">⑂<span class="v-pastille" data-bg="activityBarBadge.background" data-fg="activityBarBadge.foreground">3</span></span>
+					<span class="v-icone" data-fg="activityBar.inactiveForeground">▷</span>
+					<span class="v-icone" data-fg="activityBar.inactiveForeground">⊞</span>
+				</div>
+				<div class="v-laterale" data-bg="sideBar.background" data-fg="sideBar.foreground|foreground" data-bd="sideBar.border">
+					<div class="v-titre-lat" data-bg="sideBarTitle.background|sideBar.background" data-fg="sideBarTitle.foreground|sideBar.foreground|foreground">EXPLORATEUR</div>
+					<div class="v-section" data-bg="sideBarSectionHeader.background|sideBar.background" data-fg="sideBarSectionHeader.foreground|sideBar.foreground|foreground">⌄ COLORED-THEME</div>
+					<div class="v-ligne">› .github</div>
+					<div class="v-ligne">⌄ src</div>
+					<div class="v-ligne v-ret" data-bg="list.activeSelectionBackground" data-fg="list.activeSelectionForeground|sideBar.foreground|foreground">clignote.ino</div>
+					<div class="v-ligne v-ret" data-bg="list.hoverBackground" data-fg="list.hoverForeground|sideBar.foreground|foreground">capteur.py</div>
+					<div class="v-ligne" data-fg="gitDecoration.modifiedResourceForeground">package.json <b>M</b></div>
+					<div class="v-ligne" data-fg="gitDecoration.untrackedResourceForeground">nouveau.ino <b>U</b></div>
+					<div class="v-ligne" data-fg="gitDecoration.deletedResourceForeground">ancien.cpp <b>D</b></div>
+					<div class="v-ligne" data-fg="list.deemphasizedForeground|descriptionForeground">README.md</div>
+				</div>
+				<div class="v-zone">
+					<div class="v-onglets" data-bg="editorGroupHeader.tabsBackground" data-bd="editorGroupHeader.tabsBorder|tab.border">
+						<span class="v-onglet" data-bg="tab.activeBackground" data-fg="tab.activeForeground" data-bd="tab.activeBorderTop">clignote.ino</span>
+						<span class="v-onglet" data-bg="tab.inactiveBackground|editorGroupHeader.tabsBackground" data-fg="tab.inactiveForeground">capteur.py</span>
+						<span class="v-onglet" data-bg="tab.inactiveBackground|editorGroupHeader.tabsBackground" data-fg="tab.inactiveForeground">package.json</span>
+					</div>
+					<div class="v-fil" data-bg="breadcrumb.background|editor.background" data-fg="breadcrumb.foreground">src › clignote.ino › loop()</div>
+					<div class="v-code" id="vCode" data-bg="editor.background" data-fg="editor.foreground"></div>
+					<div class="v-panneau" data-bg="panel.background" data-bd="panel.border">
+						<div class="v-titres-panneau">
+							<span class="v-titre-panneau v-actif" data-fg="panelTitle.activeForeground" data-bd="panelTitle.activeBorder">TERMINAL</span>
+							<span class="v-titre-panneau" data-fg="panelTitle.inactiveForeground">SORTIE</span>
+							<span class="v-titre-panneau" data-fg="panelTitle.inactiveForeground">MONITEUR SÉRIE</span>
+							<span class="v-boutons">
+								<span class="v-bouton" data-bg="button.background" data-fg="button.foreground">Téléverser</span>
+								<span class="v-bouton" data-bg="button.secondaryBackground" data-fg="button.secondaryForeground">Vérifier</span>
+							</span>
+						</div>
+						<div class="v-terminal" data-bg="terminal.background|panel.background" data-fg="terminal.foreground">$ npm test<br>Total : 2470 paires, 0 sous le minimum.<br>$ <span class="v-curseur" data-bg="terminalCursor.foreground|terminal.foreground">&nbsp;</span></div>
+					</div>
+				</div>
+			</div>
+			<div class="v-etat" data-bg="statusBar.background" data-fg="statusBar.foreground" data-bd="statusBar.border">
+				<span class="v-distant" data-bg="statusBarItem.remoteBackground" data-fg="statusBarItem.remoteForeground">⇄ COM3</span>
+				<span>⑂ master</span><span>⊗ 0 ⚠ 0</span>
+				<span class="v-droite">Ln 9, Col 12 &nbsp; UTF-8 &nbsp; C++</span>
+			</div>
+		</div>
+	</section>
+</main>
+
+<section class="edition carte" id="edition" hidden>
+	<nav class="onglets-ed">
+		<button data-onglet="interface" class="actif">Couleurs de l'interface</button>
+		<button data-onglet="textes">Couleurs des textes</button>
+		<button data-onglet="semantique">Coloration sémantique</button>
+		<button data-onglet="contrastes">Contrastes</button>
+	</nav>
+	<div class="outils">
+		<input id="filtre" placeholder="Filtrer (clé, portée, couleur…)" spellcheck="false">
+		<label class="case" id="caseTout"><input type="checkbox" id="tout"> Montrer aussi les clés non définies (défauts de VS Code)</label>
+		<button id="ajouterRegle" hidden>+ Règle</button>
+	</div>
+	<div id="panneau"></div>
+</section>
+
+<script id="moteur">/*@MOTEUR@*/</script>
+<script>/*@DONNEES@*/</script>
+<script>/*@PAGE@*/</script>
+</body>
+</html>

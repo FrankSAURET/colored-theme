@@ -6,7 +6,7 @@
     "publisher": "electropol-fr",
     "private": true,
     "version": "2026.11.0",
-    "buildNumber": "2026.11.0.20",
+    "buildNumber": "2026.11.0.21",
     "main": "./dist/extension.js",
     "activationEvents": [
         "onStartupFinished"
@@ -119,7 +119,9 @@
         "compile": "tsc -p ./",
         "validate:themes": "node ./scripts/validate-themes.js",
         "contrastes": "node scripts/controle-contrastes.mjs",
-        "test": "node ./scripts/validate-themes.js && node scripts/controle-contrastes.mjs",
+        "test": "node ./scripts/validate-themes.js && node scripts/controle-contrastes.mjs && node scripts/test-generateur.mjs && node scripts/construire-generateur.mjs --verifier",
+        "generer": "node scripts/generer-theme.mjs",
+        "construire-generateur": "node scripts/construire-generateur.mjs",
         "vscode:prepublish": "npm run compile",
         "publier": "node scripts/publier.mjs",
         "package": "node scripts/paquet.mjs"

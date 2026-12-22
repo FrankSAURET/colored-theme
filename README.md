@@ -50,3 +50,14 @@ and so on...
 - Choose your color
 - And now you can enjoy Colored Theme!
 
+## Make your own theme
+A theme generator is available on GitHub. It is not part of the extension: download it from [generateur/generateur-theme.html](https://github.com/FrankSAURET/colored-theme/blob/master/generateur/generateur-theme.html) (button *Download raw file*), then open the file in your web browser. It works offline, as a single page.
+
+- Pick the color of the title bar and the background color of the text (white by default).
+- Keep the text colors of the closest Colored Theme, or let the generator recolor them.
+- A complete theme is proposed, light or dark depending on the background, with a name evoking its color. Contrasts follow the rules of the extension: text and icons at least 7:1, secondary text at least 4.5:1, borders at least 3:1.
+- Every color can then be changed (interface, syntax, semantic highlighting), with a live preview and live contrast checks.
+- Download the `.json` theme, or copy its colors for your `settings.json`.
+
+The page is in French for now.
+

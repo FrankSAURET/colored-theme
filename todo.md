@@ -4,8 +4,22 @@
 2. ⬜ Vérifier à l'écran les 15 thèmes sous modernUI (coque, poignée, onglets), surtout Quietlight, Black et Arduino.
 3. ⬜ Vérifier à l'écran les contrastes corrigés (v2026.11.0.19) : survols et surlignages (voir la liste dans la section v2026.11.0.19).
 4. ⏳ README : pas de capture des thèmes Ice et Pink (section à ajouter avec une image).
-5. ⏳ Fushia : `"name": "auburn-color-theme"` dans `fushia-color-theme.json` (copie d'Auburn). Sans effet à l'écran (le libellé vient de `package.json`), à corriger.
+5. ✅ Fushia : `"name": "auburn-color-theme"` → `"fushia-color-theme"` (v2026.11.0.21).
 6. ⏳ Contrastes non couverts par le contrôle : couleurs ANSI du terminal, `tokenColors` / `semanticTokenColors` de l'éditeur.
+7. ⬜ Essayer le générateur : `npm run generer` (bouton « Ajouter au dépôt ») et la page autonome [generateur-theme.html](generateur/generateur-theme.html) ouverte depuis le disque (copie pour settings.json, téléchargement).
+8. ⏳ Générateur : page en français seulement ; traduction anglaise avant publication si voulue.
+
+---
+
+# v2026.11.0.21
+
+1. ✅ Générateur de thème. Page autonome [generateur/generateur-theme.html](generateur/generateur-theme.html) (versionnée, exclue du `.vsix`), assemblée par [construire-generateur.mjs](scripts/construire-generateur.mjs) (`npm run construire-generateur`) depuis [scripts/generateur/](scripts/generateur/) (page.html, page.css, page.js) : noyaux recopiés, défauts VS Code et thèmes du dépôt embarqués. Même page servie par [generer-theme.mjs](scripts/generer-theme.mjs) (`npm run generer`, 127.0.0.1:5177) avec le bouton « Ajouter au dépôt » : écrit `themes/<famille>/<fichier>` et insère l'entrée dans `package.json` après la dernière de la famille ; refus si fichier ou libellé déjà pris.
+2. ✅ Noyaux sans accès disque, partagés Node / navigateur : [contraste-noyau.mjs](scripts/contraste-noyau.mjs) (contraste-lib.mjs n'en garde que la lecture des fichiers), [correction-noyau.mjs](scripts/correction-noyau.mjs) (`corrigerTheme(theme, gelees)` ; corriger-contrastes.mjs n'en garde que la ligne de commande), [generation-noyau.mjs](scripts/generation-noyau.mjs). Sorties du correcteur et du contrôle identiques avant/après.
+3. ✅ Méthode : modèle Colorful le plus proche (ΔE Lab sur la barre de titre) ; fond clair → Colorful, foncé → Black (base Black, zones d'accent du modèle, teintes pâles exclues) ; transfert de teinte ±35° ; gris qui suivent le fond ; couleur de départ ajustée si ni blanc ni noir n'y atteint 7,3:1 ; avant-plans inversés puis correcteur commun (couleur de départ, fond et retouches gelés), jusqu'à 4 passages ; nom anglais évocateur libre.
+4. ✅ Interface : couleur de départ, fond (blanc), case « Garder les couleurs des textes », modèle (automatique), aperçu cliquable d'une fenêtre VS Code (code Arduino coloré par les `tokenColors`), onglets Interface (toutes les clés, défauts compris), Textes, Sémantique, Contrastes, bouton « Corriger les contrastes », export `.json` et `settings.json`. Génération dans un Worker (repli direct).
+5. ✅ [test-generateur.mjs](scripts/test-generateur.mjs) : 12 cas, 0 paire sous le minimum. `npm test` = validation + contrastes + générateur + page à jour (`construire-generateur.mjs --verifier`).
+6. ✅ README : section « Make your own theme » avec le lien de téléchargement. CHANGELOG : tête renommée `2026.12.0` (mois changé).
+7. ✅ `buildNumber` `2026.11.0.21`.
 
 ---
 
