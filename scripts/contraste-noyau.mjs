@@ -26,6 +26,11 @@ export const SEUILS = {
 	bordure: { min: 3 },
 };
 export const MAX_PRINCIPAL = 12;
+/**
+ * Fonds imposés sur lesquels 7:1 est hors d'atteinte, même en noir pur : minimum abaissé pour ce
+ * fond exact seulement. Fushia pur (barre de titre du thème Fushia, choix de Frank) : noir = 6,70:1.
+ */
+const MIN_FOND_IMPOSE = { '#ff00ff': 6.65 };
 
 // --- Lecture des thèmes ----------------------------------------------------------------------
 
@@ -390,7 +395,7 @@ export function evaluerPaire(res, paire, theme) {
 	const fondFinal = composer(bg.c, fond);
 	const devant = composer(fg.c, fondFinal);
 	const r = rapport(devant, fondFinal);
-	const min = SEUILS[paire.cat].min, max = paire.principal ? MAX_PRINCIPAL : Infinity;
+	const min = Math.min(SEUILS[paire.cat].min, MIN_FOND_IMPOSE[versHex(fondFinal)] ?? Infinity), max = paire.principal ? MAX_PRINCIPAL : Infinity;
 	// vis : écart entre le fond de la paire et ce qu'il recouvre (survol, sélection visibles ?).
 	return { paire, fg, bg, fondFinal, devant, r, vis: rapport(fondFinal, fond), min, max, ok: r >= min - 1e-9, tropFort: r > max + 1e-9 };
 }

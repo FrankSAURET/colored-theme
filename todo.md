@@ -1,13 +1,22 @@
 # À faire
 
 1. ✅ Publier `2026.12.0` (22/12/2026).
-2. ⬜ Vérifier à l'écran les 15 thèmes sous modernUI (coque, poignée, onglets), surtout Quietlight, Black et Arduino.
-3. ⬜ Vérifier à l'écran les contrastes corrigés (v2026.11.0.19) : survols et surlignages (voir la liste dans la section v2026.11.0.19).
+2. ✅  Vérifier à l'écran les 15 thèmes sous modernUI (coque, poignée, onglets), surtout Quietlight, Black et Arduino.
+3. ✅  Vérifier à l'écran les contrastes corrigés (v2026.11.0.19) : survols et surlignages (voir la liste dans la section v2026.11.0.19).
 4. ⏳ README : pas de capture des thèmes Ice, Pink, Lime, Blue, Tangerine, Mint, Orchid et Sky (cités dans la section « Themes », sans image).
 5. ✅ Fushia : `"name": "auburn-color-theme"` → `"fushia-color-theme"` (v2026.11.0.21).
 6. ⏳ Contrastes non couverts par le contrôle : couleurs ANSI du terminal, `tokenColors` / `semanticTokenColors` de l'éditeur.
-7. ⬜ Essayer le générateur : `npm run generer` (bouton « Ajouter au dépôt ») et la page autonome [generateur-theme.html](generateur/generateur-theme.html) ouverte depuis le disque (copie pour settings.json, téléchargement).
+7. ✅  Essayer le générateur : `npm run generer` (bouton « Ajouter au dépôt ») et la page autonome [generateur-theme.html](generateur/generateur-theme.html) ouverte depuis le disque (copie pour settings.json, téléchargement).
 8. ⏳ Générateur : page en français seulement ; traduction anglaise avant publication si voulue.
+
+---
+
+# v2026.12.0.24
+
+1. ✅ Fushia plus fushia (Frank) : barre de titre et coque modernUI `#a30056` → `#ff00ff`, texte du titre `#f3f3f3` → `#000000`. Barre d'activité `#ff75bd` → `#ff75ff`. Tous les roses de l'interface ramenés à la teinte 300° (boutons, liens, bordures, centre de commandes, sélection), puis correcteur de contrastes. Terminal et couleurs du code inchangés.
+2. ✅ Survol de la barre d'outils : voile gris → voile fushia clair `#ffb3ff66` (le gris assombrissait la barre, icônes à 5,93:1).
+3. ℹ️ Sur `#ff00ff`, le maximum possible est 6,70:1 (noir pur), sous le seuil de 7:1. [contraste-noyau.mjs](scripts/contraste-noyau.mjs), `MIN_FOND_IMPOSE` : minimum 6,65 pour ce fond exact seulement. Page du générateur reconstruite.
+4. ✅ `buildNumber` `2026.12.0.24`.
 
 ---
 
