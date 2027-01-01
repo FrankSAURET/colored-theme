@@ -11,6 +11,14 @@
 
 ---
 
+# v2026.12.0.25
+
+1. ✅ Fushia (Frank) : barre de titre et coque modernUI `#ff00ff` → `#fd3f92`, texte noir. Roses de l'interface repris du thème d'avant v2026.12.0.24 et ramenés à la teinte de cette couleur (334°), puis correcteur de contrastes. Barre d'activité `#ff75b1`, boutons `#af004c`, survol de la barre d'outils `#ffb3d466`.
+2. ℹ️ Sur `#fd3f92`, le noir pur plafonne à 6,30:1 : `MIN_FOND_IMPOSE` vaut 6,25 pour ce fond exact (l'exception `#ff00ff` est retirée). Page du générateur reconstruite.
+3. ✅ `buildNumber` `2026.12.0.25`.
+
+---
+
 # v2026.12.0.24
 
 1. ✅ Fushia plus fushia (Frank) : barre de titre et coque modernUI `#a30056` → `#ff00ff`, texte du titre `#f3f3f3` → `#000000`. Barre d'activité `#ff75bd` → `#ff75ff`. Tous les roses de l'interface ramenés à la teinte 300° (boutons, liens, bordures, centre de commandes, sélection), puis correcteur de contrastes. Terminal et couleurs du code inchangés.

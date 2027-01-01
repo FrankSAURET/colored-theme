@@ -3,7 +3,7 @@
 ## 2027.1.0 (prochaine publication)
 
 ### Modification
-- Thème « Colored Theme (Fushia) » vraiment fushia : barre de titre en fushia pur (`#FF00FF`) avec texte noir, barre d'activité, boutons, liens et bordures dans la même teinte au lieu du rose framboise.
+- Thème « Colored Theme (Fushia) » plus vif : barre de titre en fushia éclatant (`#FD3F92`) avec texte noir, au lieu du framboise foncé ; barre d'activité, boutons, liens et bordures accordés à cette teinte.
 
 ## 2026.12.0 (22 décembre 2026)
 

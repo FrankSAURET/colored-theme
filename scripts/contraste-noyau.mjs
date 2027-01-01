@@ -28,9 +28,9 @@ export const SEUILS = {
 export const MAX_PRINCIPAL = 12;
 /**
  * Fonds imposés sur lesquels 7:1 est hors d'atteinte, même en noir pur : minimum abaissé pour ce
- * fond exact seulement. Fushia pur (barre de titre du thème Fushia, choix de Frank) : noir = 6,70:1.
+ * fond exact seulement. #fd3f92 (barre de titre du thème Fushia, choix de Frank) : noir = 6,3:1.
  */
-const MIN_FOND_IMPOSE = { '#ff00ff': 6.65 };
+const MIN_FOND_IMPOSE = { '#fd3f92': 6.25 };
 
 // --- Lecture des thèmes ----------------------------------------------------------------------
 
